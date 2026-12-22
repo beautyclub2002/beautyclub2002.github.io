@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Australia &amp; New Zealand K-Beauty Small-Order Landed Cost &amp; Margin Calculator (2026)</title>
+<meta name="description" content="Free landed-cost and margin calculator for Australian and New Zealand shops importing small Korean cosmetics orders direct from Korea. Shows the AUD 1,000 / NZD 1,000 formal entry threshold, duty, GST and 2026 border charges." />
+<link rel="canonical" href="https://beautyclub2002.github.io/au-nz-kbeauty-landed-cost.html" />
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --blue:#0f62fe; --green-bg:#ecfdf5; --green:#047857; --amber-bg:#fffbeb; --amber:#b45309; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: var(--ink); max-width: 960px; margin: 0 auto; padding: 28px 16px; background: #fafafa; }
+  header { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 22px; }
+  header img { height: 44px; width: auto; }
+  h1 { font-size: 1.55rem; margin: 0 0 4px; color: #111827; line-height: 1.3; }
+  h2 { font-size: 1.2rem; margin-top: 34px; color: #111827; border-left: 4px solid #111827; padding-left: 10px; }
+  h3 { font-size: 1.02rem; margin: 0 0 6px; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sub { color: var(--muted); font-size: .95rem; }
+  .toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; margin: 8px 0 16px; }
+  .toggle button { border: 0; background: transparent; padding: 10px 20px; font-size: 1rem; cursor: pointer; color: var(--ink); }
+  .toggle button.active { background: #111827; color: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  label { display: block; font-size: .9rem; font-weight: 600; margin: 10px 0 4px; }
+  input[type=number], select { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+  .hint { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .banner { border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; font-weight: 600; }
+  .banner.green { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
+  .banner.amber { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+  .banner small { display: block; font-weight: 400; margin-top: 4px; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  td, th { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-top: 2px solid #111827; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .kpi { background: #f9fafb; border: 1px solid var(--line); border-radius: 8px; padding: 8px; text-align: center; }
+  .kpi b { display: block; font-size: 1.1rem; }
+  .kpi span { font-size: .78rem; color: var(--muted); }
+  .cal { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .cal { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } }
+  .q { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .q .tag { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .note { font-size: .85rem; color: var(--muted); }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <img src="ctkorean-logo.png" alt="CTKOREAN logo" />
+  <div>
+    <h1>Australia &amp; New Zealand K-Beauty Small-Order Landed Cost &amp; Margin Calculator (2026)</h1>
+    <div class="sub">By <a href="https://www.ctkorean.com/">CTKOREAN (Korea C&amp;T Co., Ltd.)</a> — Direct from Korea. Built for boutiques, salons, small K-beauty stores and online resellers.</div>
+  </div>
+</header>
+
+<main>
+<p>Small orders live or die on one number: whether the goods value of the consignment stays under <strong>AUD 1,000</strong> or <strong>NZD 1,000</strong>. Cross it and a formal import entry, duty (unless you hold Korean origin proof), border GST and government charges all switch on at once. Change the inputs below and watch where your order lands.</p>
+
+<div class="toggle" role="tablist" aria-label="Destination">
+  <button id="btnAU" class="active" type="button" onclick="setCountry('AU')">Australia (AUD)</button>
+  <button id="btnNZ" type="button" onclick="setCountry('NZ')">New Zealand (NZD)</button>
+</div>
+
+<div class="grid">
+  <section class="card" aria-label="Inputs">
+    <label for="goods">Order subtotal (USD)</label>
+    <input id="goods" type="number" min="500" step="10" value="500" oninput="calc()" />
+    <div class="hint">CTKOREAN minimum order is USD 500, mixed brands and SKUs, 5 pieces per SKU.</div>
+
+    <label for="freight">Estimated air freight (USD)</label>
+    <input id="freight" type="number" min="0" step="5" value="80" oninput="calc()" />
+    <div class="hint">Your quote shows the real shipping options. Freight is not part of customs value, but it is part of the GST base.</div>
+
+    <label for="units">Total units in the order (pieces)</label>
+    <input id="units" type="number" min="1" step="1" value="50" oninput="calc()" />
+
+    <div class="row2">
+      <div>
+        <label for="pmode">Retail pricing by</label>
+        <select id="pmode" onchange="calc()">
+          <option value="price">Retail price per unit</option>
+          <option value="markup">Markup on landed cost</option>
+        </select>
+      </div>
+      <div>
+        <label for="pval" id="pvalLabel">Retail price per unit (incl. GST)</label>
+        <input id="pval" type="number" min="0" step="0.5" value="45" oninput="calc()" />
+      </div>
+    </div>
+
+    <label for="fx" id="fxLabel">Exchange rate: AUD per 1 USD</label>
+    <input id="fx" type="number" min="0.1" step="0.001" value="1.541" oninput="calc()" />
+    <div class="hint">Default: market rate on 22 Dec 2026 (1 USD = 1.541 AUD / 1.863 NZD). Customs uses its own published rate, so edit this to match.</div>
+
+    <label style="font-weight:500"><input id="gstreg" type="checkbox" checked onchange="calc()" /> My business is GST-registered (import GST is claimable)</label>
+  </section>
+
+  <section class="card" aria-label="Results">
+    <div id="banner" class="banner green"></div>
+    <table>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="kpis">
+      <div class="kpi"><b id="kUnit">–</b><span>Landed cost per unit (cash)</span></div>
+      <div class="kpi"><b id="kUnitNet">–</b><span id="kUnitNetLabel">Per unit excl. claimable GST</span></div>
+      <div class="kpi"><b id="kMargin">–</b><span>Gross retail margin</span></div>
+    </div>
+  </section>
+</div>
+
+<p class="note" id="assumptions"></p>
+
+<h2>What the numbers are based on (official sources, checked 23 Dec 2026)</h2>
+<ul>
+  <li><strong>Australia:</strong> a consignment with a customs value over AUD 1,000 needs an Import Declaration (N10). Electronic N10 import processing charge: AUD 50 (over AUD 1,000 and under AUD 10,000). Biosecurity cost recovery charge on a full import declaration by air: AUD 48. General duty on HS 3304 cosmetics: 5%; Korean-origin goods can be free under KAFTA with valid origin proof. GST: 10% of customs value + duty + transport and insurance to Australia. <a href="https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/cost-of-importing-goods/charges/import-processing-charge">ABF charges</a> · <a href="https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/how-to-import/import-declaration">ABF import declaration</a> · <a href="https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/cost-of-importing-goods/gst-and-other-taxes">ABF GST</a></li>
+  <li><strong>New Zealand:</strong> since 1 April 2026 the old Import Entry Transaction Fee and Biosecurity System Entry Levy were replaced by goods levies. Air imports over NZD 1,000: High-Value Goods Levy NZD 7.24 (Customs) + NZD 44.57 (MPI) = NZD 51.81 excl. GST (NZD 59.58 incl. 15% GST). Air imports of NZD 1,000 or less: Low-Value Goods Levy NZD 1.46 + NZD 0.75 = NZD 2.21 excl. GST (NZD 2.54 incl. GST). Normal tariff on HS 3304: 5%; the Korean (KR) preferential rate is Free with origin proof. <a href="https://www.customs.govt.nz/customs-information-and-legislation/goods-levies/goods-levies-2026-changes">NZ Customs goods levies 2026</a> · <a href="https://www.customs.govt.nz/business/import/lodge-your-import-entry/">NZ Customs import entry</a></li>
+  <li><strong>Origin proof:</strong> every CTKOREAN shipment comes with a Commercial Invoice and Packing List. A Certificate of Origin is generally not available for small mixed-brand orders, so this calculator assumes the 5% general/normal duty once a formal entry is required.</li>
+  <li>Not included: customs broker or courier clearance fees, storage, card or bank charges, and local delivery. Ask your broker for those.</li>
+</ul>
+
+<h2>Southern Hemisphere Seasonal K-Beauty Stocking Calendar</h2>
+<p>Olive Young runs its big week-long "Olive Young Sale" four times a year, usually in early March, early June, early September and around the start of December (in 2026: 1–7 Mar, 31 May–6 Jun, 30 Aug–5 Sep, 29 Nov–5 Dec). Those weeks follow Korea's seasons. Australia and New Zealand run six months out of phase, so each Korean sale lands just before a different AU/NZ selling season. Allow 5–14 business days for dispatch after payment, plus air transit and customs, before the stock is on your shelf.</p>
+<div class="cal">
+  <div class="q"><div class="tag">Q1 · Jan–Mar · AU/NZ late summer → autumn</div><h3>Korea: March Olive Young Sale (spring)</h3>Summer is ending down south. Use March pricing to restock hydrating toners, essences and sheet masks for the cooler months, and start building winter barrier-cream stock. Order in early March to have goods in store for April–May.</div>
+  <div class="q"><div class="tag">Q2 · Apr–Jun · AU/NZ autumn → winter</div><h3>Korea: June Olive Young Sale (early summer)</h3>Korea is discounting summer lines while AU/NZ heads into winter. Barrier creams, rich moisturisers and lip care sell now. Be careful with discounted Korean sunscreens: in Australia therapeutic sunscreens need ARTG listing, and in New Zealand primary sunscreens need AS/NZS 2604 testing.</div>
+  <div class="q"><div class="tag">Q3 · Jul–Sep · AU/NZ winter → spring</div><h3>Korea: September Olive Young Sale (autumn)</h3>Korea moves into autumn routines while AU/NZ shops prepare for spring and summer. Good window for cleansing, toner pads, nose packs and makeup restocks ahead of spring trade. Order in September for October–November shelves.</div>
+  <div class="q"><div class="tag">Q4 · Oct–Dec · AU/NZ spring → summer</div><h3>Korea: December Olive Young Sale + holiday gifting</h3>AU/NZ summer and Christmas gifting peak while Korea discounts winter skincare. Gift sets, setting sprays and men's grooming work well. Place December-sale orders early: allow for dispatch time and holiday carrier congestion.</div>
+</div>
+
+<h2>CTKOREAN pages for Australia &amp; New Zealand buyers</h2>
+<ul>
+  <li><a href="https://www.ctkorean.com/en/guides/import-korean-skincare/australia">How to import Korean skincare to sell in Australia</a></li>
+  <li><a href="https://www.ctkorean.com/en/guides/import-korean-skincare/new-zealand">How to import Korean skincare to sell in New Zealand</a></li>
+  <li><a href="https://www.ctkorean.com/en/wholesale/australia">Korean cosmetics wholesale for Australia</a> · <a href="https://www.ctkorean.com/en/wholesale/new-zealand">Korean cosmetics wholesale for New Zealand</a></li>
+  <li><a href="https://www.ctkorean.com/en/guides/import/australia">Importing Korean cosmetics into Australia: AICIS, labels &amp; sunscreens</a> · <a href="https://www.ctkorean.com/en/guides/import/new-zealand">Importing Korean cosmetics into New Zealand: EPA, sunscreens &amp; GST</a></li>
+  <li><a href="https://www.ctkorean.com/en/korean-cosmetics-wholesale">Korean cosmetics wholesale</a> · <a href="https://www.ctkorean.com/en/olive-young-wholesale">Olive Young wholesale</a></li>
+  <li>Brand pages: <a href="https://www.ctkorean.com/en/brands/ilso/wholesale/australia">ILSO for Australia</a>, <a href="https://www.ctkorean.com/en/brands/so-natural/wholesale/new-zealand">So Natural for New Zealand</a>, <a href="https://www.ctkorean.com/en/brands/zeroid/wholesale">ZEROID wholesale</a>, <a href="https://www.ctkorean.com/en/brands/dashu/wholesale">DASHU wholesale</a></li>
+</ul>
+<p>Order terms: USD 500 minimum per order (mixed brands and SKUs), 5 pieces per SKU, Olive Young channel pricing, dispatch direct from Korea 5–14 business days after payment, quote replies within 3 business days. Contact: <a href="mailto:lokyee@ctkorean.com">lokyee@ctkorean.com</a> · WhatsApp +82 10-5782-5967 · LINE ID ctkorea.</p>
+</main>
+
+<footer>
+  &copy; 2026 <a href="https://www.ctkorean.com/">CTKOREAN (Korea C&amp;T Co., Ltd.)</a>, Room 402, 4F, Taeyang Building, 11 Namdaemun-ro 7-gil, Jung-gu, Seoul, South Korea. Estimate only, not a customs ruling. · <a href="index.html">Sourcing guide</a> · <a href="export-checklist.html">Export documentation checklist</a>
+</footer>
+
+<script>
+var country = 'AU';
+var fxDefault = { AU: 1.541, NZ: 1.863 };
+var touchedFx = false;
+document.getElementById('fx').addEventListener('input', function(){ touchedFx = true; });
+
+function setCountry(c) {
+  country = c;
+  document.getElementById('btnAU').className = c === 'AU' ? 'active' : '';
+  document.getElementById('btnNZ').className = c === 'NZ' ? 'active' : '';
+  document.getElementById('fxLabel').textContent = 'Exchange rate: ' + (c === 'AU' ? 'AUD' : 'NZD') + ' per 1 USD';
+  if (!touchedFx) document.getElementById('fx').value = fxDefault[c];
+  calc();
+}
+function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function money(v, cur) { return cur + ' ' + v.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+function calc() {
+  var cur = country === 'AU' ? 'AUD' : 'NZD';
+  var goodsUsd = Math.max(num('goods'), 0);
+  var freightUsd = Math.max(num('freight'), 0);
+  var units = Math.max(num('units'), 1);
+  var fx = num('fx') || fxDefault[country];
+  var gstReg = document.getElementById('gstreg').checked;
+  var mode = document.getElementById('pmode').value;
+  document.getElementById('pvalLabel').textContent = mode === 'price' ? 'Retail price per unit (incl. GST)' : 'Markup on landed cost (%)';
+
+  var cv = goodsUsd * fx;           // customs value (goods), freight excluded
+  var fr = freightUsd * fx;
+  var gstRate = country === 'AU' ? 0.10 : 0.15;
+  var over, duty = 0, gst = 0, fees = 0, feeLabel = '';
+  var warn = document.getElementById('goods');
+  warn.style.borderColor = goodsUsd < 500 ? '#b45309' : '#d1d5db';
+
+  if (country === 'AU') {
+    over = cv > 1000;
+    if (over) { duty = cv * 0.05; gst = (cv + duty + fr) * gstRate; fees = 50 + 48; feeLabel = 'Import processing charge AUD 50 + biosecurity charge (air) AUD 48'; }
+    else { feeLabel = 'No import declaration charges at or under AUD 1,000'; }
+  } else {
+    over = cv >= 1000;
+    if (over) { duty = cv * 0.05; gst = (cv + duty + fr) * gstRate; fees = 51.81 * 1.15; feeLabel = 'High-Value Goods Levy (air) NZD 51.81 + 15% GST'; }
+    else { fees = 2.21 * 1.15; feeLabel = 'Low-Value Goods Levy (air) NZD 2.21 + 15% GST'; }
+  }
+  var total = cv + fr + duty + gst + fees;
+  var net = gstReg ? total - gst : total;
+  var perUnit = total / units;
+  var perUnitNet = net / units;
+
+  var retailIncl, retailEx;
+  if (mode === 'price') { retailIncl = num('pval'); }
+  else { retailIncl = perUnitNet * (1 + num('pval') / 100) * (gstReg ? (1 + gstRate) : 1); }
+  retailEx = gstReg ? retailIncl / (1 + gstRate) : retailIncl;
+  var margin = retailEx > 0 ? (retailEx - perUnitNet) / retailEx * 100 : 0;
+
+  var b = document.getElementById('banner');
+  var th = country === 'AU' ? 'AUD 1,000' : 'NZD 1,000';
+  if (!over) {
+    var room = (country === 'AU' ? 1000 : 999.99) - cv;
+    b.className = 'banner green';
+    b.innerHTML = 'Under the ' + th + ' formal entry threshold' +
+      '<small>Goods value ' + money(cv, cur) + '. Room for about ' + money(Math.max(room,0), cur) + ' more in goods before formal entry. ' +
+      (country === 'AU' ? 'Most goods at AUD 1,000 or less carry no duty, GST or import processing charge at the border.' : 'No duty or border GST collected by NZ Customs; only the small low-value levy applies.') + '</small>';
+  } else {
+    b.className = 'banner amber';
+    b.innerHTML = 'Over the ' + th + ' formal entry threshold' +
+      '<small>Goods value ' + money(cv, cur) + '. Formal import entry applies: 5% duty without Korean origin proof, ' + (gstRate*100) + '% GST, and ' + feeLabel + '.</small>';
+  }
+  if (goodsUsd < 500) b.innerHTML += '<small>Note: CTKOREAN&#39;s minimum order is USD 500.</small>';
+
+  var rows = [
+    ['Customs value of goods (' + goodsUsd.toFixed(2) + ' USD × ' + fx.toFixed(3) + ')', money(cv, cur)],
+    ['Air freight', money(fr, cur)],
+    ['Customs duty' + (over ? ' (5%, no origin proof)' : ''), money(duty, cur)],
+    ['Import GST (' + (gstRate*100) + '%)' + (over ? '' : ' (not collected at border under threshold)'), money(gst, cur)],
+    [feeLabel, money(fees, cur)],
+    ['Total landed cost (cash outlay, excl. broker fees)', money(total, cur)]
+  ];
+  document.getElementById('rows').innerHTML = rows.map(function(r, i){
+    return '<tr' + (i === rows.length - 1 ? ' class="total"' : '') + '><td>' + r[0] + '</td><td class="n">' + r[1] + '</td></tr>';
+  }).join('');
+  document.getElementById('kUnit').textContent = money(perUnit, cur);
+  document.getElementById('kUnitNet').textContent = money(perUnitNet, cur);
+  document.getElementById('kMargin').textContent = margin.toFixed(1) + '%';
+  document.getElementById('assumptions').textContent = 'Assumptions: customs value = goods subtotal converted at your rate (international freight excluded); duty 5% on HS 3304 without origin proof; GST base = customs value + duty + freight; air freight levies used for New Zealand. Margin compares your GST-exclusive retail price with landed cost per unit excluding claimable import GST (if GST-registered). Figures are estimates for planning.';
+}
+calc();
+</script>
+</body>
+</html>
